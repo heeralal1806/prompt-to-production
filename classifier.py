@@ -24,27 +24,30 @@ CRAFT loop evidence:
 import csv
 import json
 import os
+from dotenv import load_dotenv
 import re
 import sys
 import time
-import urllib.request
-import urllib.error
+from anthropic import Anthropic, HUMAN_PROMPT, AI_PROMPT
 from datetime import datetime
+
+load_dotenv()
 
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data', 'city-test-files')
+DATA_DIR = os.path.join(os.path.dirname(__file__), 'data', 'city-test-files')
 OUTPUT_DIR = os.path.dirname(__file__)
 
-API_URL = 'https://api.anthropic.com/v1/messages'
-MODEL = 'claude-sonnet-4-20250514'
+MODEL = 'claude-3-5-sonnet-20241022'  # Updated latest model
 MAX_TOKENS = 1000
 BATCH_SIZE = 5       # complaints per API call
 RETRY_LIMIT = 3
 RETRY_DELAY = 2      # seconds between retries
+
+client = Anthropic()
 
 
 # ---------------------------------------------------------------------------
@@ -122,26 +125,20 @@ Return exactly this structure:
 # ---------------------------------------------------------------------------
 
 def call_claude_api(prompt: str) -> str:
-    payload = {
-        'model': MODEL,
-        'max_tokens': MAX_TOKENS,
-        'system': SYSTEM_PROMPT,
-        'messages': [{'role': 'user', 'content': prompt}]
-    }
-    data = json.dumps(payload).encode('utf-8')
-    req = urllib.request.Request(
-        API_URL,
-        data=data,
-        headers={
-            'Content-Type': 'application/json',
-            'anthropic-version': '2023-06-01',
-        },
-        method='POST'
-    )
-    with urllib.request.urlopen(req) as resp:
-        result = json.loads(resp.read().decode('utf-8'))
-    blocks = result.get('content', [])
-    return ''.join(b.get('text', '') for b in blocks if b.get('type') == 'text')
+    for attempt in range(RETRY_LIMIT):
+        try:
+            resp = client.messages.create(
+                model=MODEL,
+                max_tokens=MAX_TOKENS,
+                system=SYSTEM_PROMPT,
+                messages=[{"role": "user", "content": prompt}]
+            )
+            return resp.content[0].text
+        except Exception as e:
+            print(f"API attempt {attempt+1} failed: {e}")
+            if attempt < RETRY_LIMIT - 1:
+                time.sleep(RETRY_DELAY)
+    raise Exception("All API retries failed")
 
 
 def parse_json_response(text: str) -> list:

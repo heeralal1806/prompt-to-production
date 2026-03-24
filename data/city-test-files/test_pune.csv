@@ -1,0 +1,17 @@
+id,location,complaint,category,severity
+1,"Shivajinagar, Pune","Deep pothole on main road near school, child almost fell in","Roads","Critical"
+2,"Koregaon Park, Pune","No water supply for 3 days in entire colony","Water Supply","High"
+3,"Hadapsar, Pune","Garbage pile stinking near residential area","Sanitation","Medium"
+4,"Aundh, Pune","Streetlight not working on dark lane, safety hazard","Electricity","High"
+5,"Kothrud, Pune","Open manhole cover, risk of accident","Sanitation","Critical"
+6,"Baner, Pune","Live wire hanging from pole after storm","Electricity","Critical"
+7,"Viman Nagar, Pune","Mosquito breeding in stagnant water, dengue fear","Health","High"
+8,"Pimpri, Pune","Illegal encroachment on footpath","Roads","Medium"
+9,"Wakad, Pune","Loud construction noise at midnight disturbing sleep","Noise","Medium"
+10,"Hinjewadi, Pune","Broken park bench and fallen tree branch","Trees & Parks","Low"
+11,"Camp, Pune","Sewage overflow flooding street","Sanitation","High"
+12,"MG Road, Pune","Traffic signal malfunction causing jams","Roads","Medium"
+13,"Deccan Gymkhana, Pune","No drinking water at public tap","Water Supply","Medium"
+14,"Sinhagad Road, Pune","Potholes causing vehicle damage","Roads","High"
+15,"Bibwewadi, Pune","Stray dog attack on child","Public Safety","Critical"
+

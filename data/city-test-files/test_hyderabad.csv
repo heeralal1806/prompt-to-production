@@ -1,0 +1,17 @@
+id,location,complaint,category,severity
+1,"Banjara Hills, Hyderabad","Major pothole on main road blocking traffic","Roads","High"
+2,"Hitech City, Hyderabad","Water pipe burst flooding IT park","Water Supply","Critical"
+3,"Secunderabad, Hyderabad","Garbage dump causing health hazard near market","Sanitation","High"
+4,"Gachibowli, Hyderabad","Power outage since yesterday affecting hospital","Electricity","Critical"
+5,"Miyapur, Hyderabad","Open drain cover near school","Sanitation","Critical"
+6,"Kukatpally, Hyderabad","Fallen electric pole posing danger","Electricity","High"
+7,"Malakpet, Hyderabad","Dengue outbreak due to water logging","Health","Critical"
+8,"Ameerpet, Hyderabad","Illegal parking encroaching footpath","Roads","Medium"
+9,"Attapur, Hyderabad","Loud music from bar disturbing residents","Noise","Medium"
+10,"Jubilee Hills, Hyderabad","Dead tree likely to fall on houses","Trees & Parks","High"
+11,"Charminar, Hyderabad","Sewage leakage contaminating heritage area","Sanitation","High"
+12,"Paradise Circle, Hyderabad","Broken traffic lights causing accidents","Roads","Critical"
+13,"Koti, Hyderabad","Tap water contaminated with dirt","Water Supply","High"
+14,"Dilsukhnagar, Hyderabad","Road digging unfinished for weeks","Roads","Medium"
+15,"Alwal, Hyderabad","Street fight reported, unsafe area","Public Safety","High"
+
